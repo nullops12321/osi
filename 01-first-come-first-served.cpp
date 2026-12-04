@@ -34,21 +34,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 01-first-come-first-served.cpp -o 01-first-come-first-served.exe
+.\01-first-come-first-served.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 01-first-come-first-served.cpp -o 01-first-come-first-served.exe
-  ./01-first-come-first-served.exe
-
-Input to enter
-None. The program uses these values from the source:
-Burst times for P1-P4: 5, 3, 8, 6. All four arrive at time zero.
-
-Output to record
+Output
 Process BT      WT      TAT
 P1      5       0       5
 P2      3       5       8
@@ -58,15 +47,15 @@ P4      6       16      22
 Average Waiting Time: 7.25
 Average Turnaround Time: 12.75
 
-Viva explanation
+Code explanation
 
-FCFS runs processes in arrival order. Since this program assumes they all
-arrive at time zero, the order of the burst-time array breaks the tie. It is
-non-preemptive, so a process keeps the CPU until its burst finishes.
+main sets the four burst times in bt to 5, 3, 8, and 6. It sets wt[0] to
+zero, then fills each later waiting time by adding the previous process's
+burst to the previous waiting time. The array order determines which process
+runs first.
 
-The first process has a waiting time of zero. Each later waiting time is the
-previous process's waiting time plus its burst. The program adds a process's
-own burst to its waiting time to get turnaround time, then averages both
-columns. In a viva, explain the convoy effect: one long burst can make
-several short jobs wait.
+The output loop calculates each turnaround time as waiting time plus burst
+time. It prints the process number and the three times, adds the waiting and
+turnaround values to their totals, and divides both totals by n to print the
+averages.
 */

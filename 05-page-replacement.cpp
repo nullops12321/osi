@@ -103,22 +103,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 05-page-replacement.cpp -o 05-page-replacement.exe
+.\05-page-replacement.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 05-page-replacement.cpp -o 05-page-replacement.exe
-  ./05-page-replacement.exe
-
-Input to enter
-None. The program uses these values from the source:
-Page references: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2.
-Number of page frames: 3.
-
-Output to record
+Output
 LRU Page Faults: 9
 LRU Page Hits: 4
 
@@ -128,16 +116,17 @@ FIFO Page Hits: 3
 Optimal Page Faults: 7
 Optimal Page Hits: 6
 
-Viva explanation
+Code explanation
 
-Each policy starts with an empty vector of frames. A reference found in the
-vector is a hit. A missing page is a fault. On a fault the program inserts
-the page and replaces a resident page if every frame is occupied. The hit
-count is the number of references minus the fault count.
+main passes the same 13 page references and a three-frame capacity to LRU,
+FIFO, and Optimal. Each function starts with an empty vector and counts a
+fault when the requested page is missing. LRU moves a referenced page to the
+back, while FIFO leaves hits in place. On a full-vector fault, both evict
+from the front.
 
-LRU moves an accessed page to the back of its vector, so it can evict the
-least recently used page from the front. FIFO evicts the earliest loaded
-page and leaves the order alone on hits. Optimal looks ahead and evicts the
-page needed farthest in the future, or a page never needed again. It serves
-as a benchmark because real systems lack the future reference sequence.
+Optimal searches the later references for each page currently in memory. On
+a fault with no room left, it replaces the page whose next use is farthest
+away, treating a page with no later use as the farthest. All three functions
+print their fault count and subtract it from the number of references to get
+their hit count.
 */

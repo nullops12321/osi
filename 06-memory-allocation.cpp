@@ -96,22 +96,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 06-memory-allocation.cpp -o 06-memory-allocation.exe
+.\06-memory-allocation.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 06-memory-allocation.cpp -o 06-memory-allocation.exe
-  ./06-memory-allocation.exe
-
-Input to enter
-None. The program uses these values from the source:
-Memory blocks in KB: 100, 500, 200, 300, 600.
-Process sizes in KB: 212, 417, 112, 426.
-
-Output to record
+Output
 First Fit Allocation
 Process Size    Block
 1       212     2
@@ -133,17 +121,16 @@ Process Size    Block
 3       112     5
 4       426     Not Allocated
 
-Viva explanation
+Code explanation
 
-The program tries three contiguous allocation strategies with the same
-starting block sizes. First Fit takes the first block with enough free
-space. Best Fit scans for the smallest suitable block, and Worst Fit scans
-for the largest. Each function gets its own copy of the block sizes so one
-strategy cannot affect the next.
+main passes a copy of the same five block sizes to each allocation function.
+FirstFit stops at the first suitable block. BestFit and WorstFit scan the
+block vector and keep the index of the smallest or largest suitable block,
+respectively.
 
-After placing a process, the program subtracts its size from that block.
-Later processes can use the leftover space. The allocation array starts at
--1, which prints as Not Allocated if no single block fits. In this example
-only Best Fit places the 426 KB process. The other strategies still have
-free memory, but it is spread across smaller blocks.
+When a function finds a block, it stores the index in allocation and
+subtracts the process size from that block's available space. A later
+process can use the remaining space. display adds one to each stored index
+to print the block number and prints Not Allocated for entries still set to
+-1.
 */

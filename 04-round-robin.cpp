@@ -59,22 +59,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 04-round-robin.cpp -o 04-round-robin.exe
+.\04-round-robin.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 04-round-robin.cpp -o 04-round-robin.exe
-  ./04-round-robin.exe
-
-Input to enter
-None. The program uses these values from the source:
-Burst times for P1-P4: 5, 4, 8, 6. Time quantum: 2 units.
-All four arrive at time zero.
-
-Output to record
+Output
 Time Quantum: 2
 Process BT      WT      TAT
 P1      5       12      17
@@ -85,17 +73,16 @@ P4      6       15      21
 Average Waiting Time: 12.5
 Average Turnaround Time: 18.25
 
-Viva explanation
+Code explanation
 
-Round Robin cycles through P1 to P4 and skips any process with no CPU time
-remaining. Each visit gives a process up to two time units. If it has more
-work left, the program subtracts the slice from its remaining burst and
-gives the next ready process a turn.
+main copies the four burst times from bt into remaining and sets quantum to
+2. The outer loop keeps making passes through the process array. A process
+with more than two units left loses two units from remaining and adds two to
+the simulated clock.
 
-When a process finishes, the simulated clock gives its completion time.
-Since arrival time is zero, waiting time is completion time minus the
-original burst, and turnaround time equals completion time. Explain the
-quantum trade-off in a viva: shorter slices give quicker turns and cause
-more context switches, while a large slice makes Round Robin behave like
-FCFS.
+If a process can finish on its current turn, the code adds only its
+remaining time to the clock, sets its waiting time to time minus its
+original burst, and clears its remaining time. The passes stop when all
+entries are zero. The final loop prints each process's times and the
+averages.
 */

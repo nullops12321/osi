@@ -54,23 +54,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 08-producer-consumer.cpp -o 08-producer-consumer.exe
+.\08-producer-consumer.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 08-producer-consumer.cpp -o 08-producer-consumer.exe
-  ./08-producer-consumer.exe
-
-Input to enter
-None. The program uses these values from the source:
-The FIFO buffer holds at most 5 items. One producer inserts the
-integers 1 through 10, and one consumer removes all 10 in order.
-
-Output to record - one possible run. Record your own run if the
-thread order differs.
+Sample output
 Produced: 1
 Produced: 2
 Produced: 3
@@ -92,17 +79,14 @@ Produced: 10
 Consumed: 9
 Consumed: 10
 
-Viva explanation
+Code explanation
 
-The two counting semaphores control access to the bounded FIFO queue.
-emptySlots starts at five, and the producer waits on it before pushing.
-fullSlots starts at zero, and the consumer waits on it before popping. A
-binary semaphore, bufferMutex, protects the queue operation and the
-corresponding print.
+main starts one producer and one consumer. The producer waits for an empty
+slot and locks bufferMutex, pushes the next number from 1 to 10, and prints
+it. It then releases the mutex and signals fullSlots.
 
-After a push, the producer signals one full slot. After a pop, the consumer
-signals one empty slot. Each thread acquires its slot before locking the
-queue, so it waits without blocking the other thread's queue access. The
-print lines can interleave in different ways, but consumption stays in FIFO
-order and the queue ends empty.
+The consumer waits on fullSlots, locks bufferMutex, takes the front item
+from the queue, and prints it. It releases the mutex and signals emptySlots
+so the producer can reuse the slot. Both loops run ten times, and main joins
+both threads before returning.
 */

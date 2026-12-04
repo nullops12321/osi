@@ -45,21 +45,10 @@ int main() {
 }
 
 /*
-Windows terminal (MSYS2 UCRT64)
+g++ -std=c++20 -pthread 02-shortest-job-first.cpp -o 02-shortest-job-first.exe
+.\02-shortest-job-first.exe
 
-Open the MSYS2 UCRT64 terminal on 64-bit Windows.
-If g++ is missing, install it once in that terminal:
-  pacman -S mingw-w64-ucrt-x86_64-gcc
-Then go to the folder containing this file (adjust the path):
-  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
-  g++ -std=c++20 -pthread 02-shortest-job-first.cpp -o 02-shortest-job-first.exe
-  ./02-shortest-job-first.exe
-
-Input to enter
-None. The program uses these values from the source:
-Burst times for P1-P4: 6, 8, 7, 3. All four arrive at time zero.
-
-Output to record
+Output
 Process BT      WT      TAT
 P4      3       0       3
 P1      6       3       9
@@ -69,16 +58,15 @@ P2      8       16      24
 Average Waiting Time: 7
 Average Turnaround Time: 13
 
-Viva explanation
+Code explanation
 
-This is non-preemptive Shortest Job First. The nested loops sort processes
-by burst time and swap each process ID along with its burst. With all four
-ready at time zero, the resulting execution order is P4, P1, P3, P2. Once a
-process starts, it runs to completion.
+main starts with burst times of 6, 8, 7, and 3 in bt. The nested loops
+compare each burst with later entries. A swap in bt is accompanied by the
+same swap in p, so the process IDs stay paired with their bursts. The sorted
+IDs are P4, P1, P3, and P2.
 
-Each waiting time is the sum of the earlier bursts in the sorted order.
-Turnaround time is waiting time plus the process's own burst. SJF minimizes
-average waiting time when all jobs are initially ready and their burst times
-are known. With ongoing arrivals, long jobs can starve while shorter ones
-keep arriving.
+The first sorted process gets a waiting time of zero. Each next waiting time
+is the preceding waiting time plus the preceding burst. The output loop
+calculates turnaround as waiting plus burst, prints the original process ID
+from p, and prints the average waiting and turnaround times.
 */
