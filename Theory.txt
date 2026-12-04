@@ -610,3 +610,19 @@ NOTE:
 8. Scheduling averages use different sample workloads
    and should not be treated as a direct comparison of
    algorithm performance.
+
+TRADE-OFFS AT A GLANCE
+
+Approach | Strength | Limitation
+FCFS | Simple FIFO queue with little scheduling overhead. | A long job can delay many short jobs (convoy effect).
+Non-preemptive SJF | Minimizes average waiting time when all jobs are ready and burst lengths are known. | Burst lengths need to be estimated in practice. Long jobs can starve as short jobs arrive.
+Priority scheduling | Runs higher-priority jobs first. | Low-priority jobs can starve. Aging can reduce this risk.
+Round Robin | Gives each ready job a regular turn. | A short quantum adds context switches. A long quantum approaches FCFS.
+LRU | Favors recently used pages and works well with temporal locality. | Exact LRU requires tracking the order of page accesses.
+FIFO replacement | Tracks only the order in which pages entered memory. | Can evict heavily used pages. More frames can sometimes increase faults.
+Optimal replacement | Gives the minimum possible fault count for a known reference sequence. | Requires future page accesses, so it mainly serves as a benchmark.
+First Fit | Stops at the first suitable block. | Can leave small gaps near the start of memory.
+Best Fit | Leaves the smallest remainder in the selected block. | A simple implementation scans all blocks and may leave unusably small gaps.
+Worst Fit | Leaves the largest remainder among the candidate blocks. | Can consume the only block large enough for a later request.
+Readers–Writers | Allows concurrent reads while giving a writer exclusive access. | A continuous stream of readers can starve writers in this reader-preference version.
+Bounded Producer–Consumer | Prevents buffer overflow and underflow while preserving FIFO order. | A full buffer blocks the producer. An empty buffer blocks the consumer.
