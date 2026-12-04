@@ -94,3 +94,56 @@ int main() {
 
     return 0;
 }
+
+/*
+Windows terminal (MSYS2 UCRT64)
+
+Open the MSYS2 UCRT64 terminal on 64-bit Windows.
+If g++ is missing, install it once in that terminal:
+  pacman -S mingw-w64-ucrt-x86_64-gcc
+Then go to the folder containing this file (adjust the path):
+  cd "/c/Users/YourName/Downloads/Operating Systems Lab"
+  g++ -std=c++20 -pthread 06-memory-allocation.cpp -o 06-memory-allocation.exe
+  ./06-memory-allocation.exe
+
+Input to enter
+None. The program uses these values from the source:
+Memory blocks in KB: 100, 500, 200, 300, 600.
+Process sizes in KB: 212, 417, 112, 426.
+
+Output to record
+First Fit Allocation
+Process Size    Block
+1       212     2
+2       417     5
+3       112     2
+4       426     Not Allocated
+
+Best Fit Allocation
+Process Size    Block
+1       212     4
+2       417     2
+3       112     3
+4       426     5
+
+Worst Fit Allocation
+Process Size    Block
+1       212     5
+2       417     2
+3       112     5
+4       426     Not Allocated
+
+Viva explanation
+
+The program tries three contiguous allocation strategies with the same
+starting block sizes. First Fit takes the first block with enough free
+space. Best Fit scans for the smallest suitable block, and Worst Fit scans
+for the largest. Each function gets its own copy of the block sizes so one
+strategy cannot affect the next.
+
+After placing a process, the program subtracts its size from that block.
+Later processes can use the leftover space. The allocation array starts at
+-1, which prints as Not Allocated if no single block fits. In this example
+only Best Fit places the 426 KB process. The other strategies still have
+free memory, but it is spread across smaller blocks.
+*/
